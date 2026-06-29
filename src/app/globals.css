@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+:root {
+  --font-geist: "Geist", sans-serif;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans, "Hiragino Kaku Gothic ProN", "ヒラギノ角ゴ ProN", YuGothic, "Yu Gothic", Meiryo, sans-serif);
+  background: #ffffff;
+  color: #0a0a0a;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  cursor: none;
+}
+
+::selection {
+  background: #0a0a0a;
+  color: #ffffff;
+}
+
+::-webkit-scrollbar { display: none; }
+* { scrollbar-width: none; }
