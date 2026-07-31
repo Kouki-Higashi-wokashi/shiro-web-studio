@@ -1,35 +1,101 @@
 @import "tailwindcss";
 
-:root {
-  --font-geist: "Geist", sans-serif;
+/* ============================================================
+   デザイントークン（出典: /業務/Webサイト作成支援/design-knowledge.md）
+   値を変えるときは必ずdesign-knowledge.mdと同期させる
+   ============================================================ */
+@theme {
+  /* フォント（欧文Geist→和文Noto Sans JPの混植。欧文が先） */
+  --font-sans: var(--font-geist), var(--font-noto-jp), "Hiragino Kaku Gothic ProN", sans-serif;
+
+  /* 流体タイポスケール（preferredにrem項必須＝ズーム対応） */
+  --text-display: clamp(3rem, 2rem + 4.5vw, 5.5rem);
+  --text-display--line-height: 1.05;
+  --text-h1: clamp(2.375rem, 1.7rem + 3vw, 3.5rem);
+  --text-h1--line-height: 1.1;
+  --text-h2: clamp(1.875rem, 1.5rem + 1.7vw, 2.5rem);
+  --text-h2--line-height: 1.25;
+  --text-h3: clamp(1.5rem, 1.35rem + 0.7vw, 1.75rem);
+  --text-h3--line-height: 1.35;
+  --text-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-body--line-height: 1.8;
+  --text-caption: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --text-caption--line-height: 1.6;
+  --text-label: 0.6875rem;
+  --text-label--line-height: 1;
+
+  /* グレースケール（役割固定・Vercel Geist方式） */
+  --color-base: #ffffff;
+  --color-base-subtle: #fafafa;
+  --color-hover-bg: #f5f5f5;
+  --color-line: #ebebeb;
+  --color-line-hover: #d4d4d4;
+  --color-disabled: #a3a3a3;
+  --color-muted: #737373;
+  --color-secondary: #525252;
+  --color-card-dark: #171717;
+  --color-ink: #0a0a0a;
+  --color-ink-inverse: #ededed;
+
+  /* セクション縦余白（80〜160px流体） */
+  --spacing-section: clamp(5rem, 4rem + 5vw, 10rem);
+
+  /* 角丸・影 */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 12px rgb(0 0 0 / 0.08);
+  --shadow-lg: 0 16px 40px rgb(0 0 0 / 0.12);
+
+  /* モーション */
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 500ms;
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-@theme inline {
-  --font-sans: var(--font-geist);
-}
-
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
+/* ============================================================
+   ベース
+   ============================================================ */
 body {
-  font-family: var(--font-sans, "Hiragino Kaku Gothic ProN", "ヒラギノ角ゴ ProN", YuGothic, "Yu Gothic", Meiryo, sans-serif);
-  background: #ffffff;
-  color: #0a0a0a;
+  background: var(--color-base);
+  color: var(--color-ink);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  font-feature-settings: "tnum";
 }
 
-button {
-  cursor: none;
+/* 和文見出しの詰め組み用ユーティリティ */
+.palt {
+  font-feature-settings: "palt", "tnum";
 }
 
 ::selection {
-  background: #0a0a0a;
-  color: #ffffff;
+  background: var(--color-ink);
+  color: var(--color-base);
 }
 
-::-webkit-scrollbar { display: none; }
-* { scrollbar-width: none; }
+/* ============================================================
+   リビール（FOUC対策の一方向パターン）
+   CSSで初期非表示→GSAPのautoAlphaで表示。
+   LCP要素（ヒーローのh1・サブコピー・CTA）には絶対に付けない。
+   ============================================================ */
+[data-reveal] {
+  visibility: hidden;
+}
+
+/* reduced-motion時はアニメを起こさないのでCSS側で即表示 */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    visibility: visible;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

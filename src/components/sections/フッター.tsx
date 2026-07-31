@@ -2,35 +2,24 @@
 
 export default function フッター() {
   return (
-    <footer style={{
-      padding: "40px clamp(24px, 8vw, 160px)",
-      background: "#0a0a0a",
-      borderTop: "1px solid #1a1a1a",
-    }}>
-      <div style={{
-        maxWidth: "1200px",
-        margin: "0 auto",
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        flexWrap: "wrap",
-        gap: "16px",
-        color: "#444",
-        fontSize: "12px",
-        letterSpacing: "0.05em",
-      }}>
-        <span style={{ letterSpacing: "0.2em", textTransform: "uppercase" }}>SHIRO WEB STUDIO</span>
-        <div style={{ display: "flex", gap: "32px" }}>
-          <a href="https://line.me/ti/p/Rh8EAGxDtu" target="_blank" rel="noopener noreferrer"
-            style={{ color: "#444", textDecoration: "none", transition: "color 0.2s" }}
-            onMouseEnter={(e) => { e.currentTarget.style.color = "#fff"; }}
-            onMouseLeave={(e) => { e.currentTarget.style.color = "#444"; }}>
+    <footer className="border-t border-white/10 bg-ink px-6 py-10 md:px-[clamp(24px,8vw,160px)]">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 text-caption tracking-wider text-white/40">
+        <span className="uppercase tracking-[0.2em] text-white/60">SHIRO WEB STUDIO</span>
+        <div className="flex gap-8">
+          <a
+            href="https://line.me/ti/p/Rh8EAGxDtu"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="transition-colors duration-150 hover:text-white"
+          >
             LINE
           </a>
-          <a href="https://www.threads.net/" target="_blank" rel="noopener noreferrer"
-            style={{ color: "#444", textDecoration: "none", transition: "color 0.2s" }}
-            onMouseEnter={(e) => { e.currentTarget.style.color = "#fff"; }}
-            onMouseLeave={(e) => { e.currentTarget.style.color = "#444"; }}>
+          <a
+            href="https://www.threads.net/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="transition-colors duration-150 hover:text-white"
+          >
             Threads
           </a>
         </div>

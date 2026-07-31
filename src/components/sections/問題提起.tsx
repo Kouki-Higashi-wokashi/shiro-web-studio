@@ -1,143 +1,83 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import リビール from "@/components/ui/リビール";
+import セクション見出し from "@/components/ui/セクション見出し";
 
-gsap.registerPlugin(ScrollTrigger);
-
+/**
+ * 問題提起（旧ヒーローのエラーウィンドウ演出をここに移設）
+ * 4つの悩みをエラーウィンドウ型カードで見せる。モノトーン・絵文字なし。
+ */
 const 悩みリスト = [
-  "サイトを作ったのに、\n集客が全然変わらない",
-  "高額を払ったのに、\n何の説明もなかった",
-  "更新するたびに、\n追加費用を請求される",
-  "そもそもサイトがなく、\n競合に負けている",
+  {
+    タイトル: "集客エラー",
+    コード: "ERROR: NO_CONVERSION",
+    本文: "サイトを作ったのに、\n集客が全然変わらない",
+    詳細: "先月の新規問い合わせ:0件",
+  },
+  {
+    タイトル: "サポート応答なし",
+    コード: "ERROR: NO_REPLY",
+    本文: "何をすれば改善するか、\n誰も教えてくれない",
+    詳細: "保守業者からの提案:0件",
+  },
+  {
+    タイトル: "費用過剰アラート",
+    コード: "ERROR: OVERPAYMENT",
+    本文: "成果が出ていないのに、\n月額費用が高すぎる",
+    詳細: "支払いと効果が釣り合っていません",
+  },
+  {
+    タイトル: "ページが見つかりません",
+    コード: "ERROR: 404_NOT_FOUND",
+    本文: "そもそもサイトがなく、\n競合に負けている",
+    詳細: "検索しても出てくるのは競合だけ",
+  },
 ];
 
 export default function 問題提起() {
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.from(".prob-heading", {
-        clipPath: "inset(0 0 100% 0)",
-        y: 40,
-        duration: 1.2,
-        ease: "power4.out",
-        scrollTrigger: { trigger: ".prob-heading", start: "top 85%" },
-      });
-
-      gsap.from(".prob-item", {
-        clipPath: "inset(0 0 100% 0)",
-        y: 60,
-        duration: 1,
-        stagger: 0.15,
-        ease: "power3.out",
-        scrollTrigger: { trigger: ".prob-list", start: "top 80%" },
-      });
-    }, containerRef);
-    return () => ctx.revert();
-  }, []);
-
   return (
-    <div ref={containerRef}>
-      <section style={{ padding: "140px clamp(24px, 8vw, 160px)", background: "#ffffff" }}>
-        <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
-          <p style={{ fontSize: "11px", letterSpacing: "0.3em", textTransform: "uppercase", color: "#bbb", marginBottom: "40px" }}>
-            Problem
-          </p>
+    <section className="bg-white px-6 py-section md:px-[clamp(24px,8vw,160px)]">
+      <div className="mx-auto max-w-5xl">
+        <セクション見出し
+          ラベル="Problem"
+          見出し={
+            <>
+              こんな悩み、
+              <br />
+              ありませんか？
+            </>
+          }
+        />
 
-          <div className="prob-heading" style={{ clipPath: "inset(0 0 0% 0)", overflow: "hidden", marginBottom: "100px" }}>
-            <h2 style={{
-              fontSize: "clamp(44px, 7vw, 96px)",
-              fontWeight: 800,
-              letterSpacing: "-0.04em",
-              lineHeight: 1.05,
-              color: "#0a0a0a",
-            }}>
-              こんな悩み、<br />ありませんか？
-            </h2>
-          </div>
-
-          <div className="prob-list" style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
-            gap: "2px",
-          }}>
-            {悩みリスト.map((item, i) => (
-              <div
-                key={i}
-                className="prob-item"
-                style={{
-                  position: "relative",
-                  background: i % 2 === 0 ? "#f7f7f7" : "#f0f0f0",
-                  padding: "48px 40px",
-                  clipPath: "inset(0 0 0% 0)",
-                  minHeight: "220px",
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "space-between",
-                  borderRadius: "8px",
-                  overflow: "hidden",
-                  transition: "background 0.3s, transform 0.3s",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.background = "#e8e8e8";
-                  e.currentTarget.style.transform = "translateY(-4px)";
-                  const line = e.currentTarget.querySelector(".accent-line") as HTMLElement;
-                  if (line) line.style.transform = "scaleY(1)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = i % 2 === 0 ? "#f7f7f7" : "#f0f0f0";
-                  e.currentTarget.style.transform = "translateY(0)";
-                  const line = e.currentTarget.querySelector(".accent-line") as HTMLElement;
-                  if (line) line.style.transform = "scaleY(0)";
-                }}
-              >
-                {/* 左アクセントライン */}
-                <div
-                  className="accent-line"
-                  style={{
-                    position: "absolute",
-                    left: 0,
-                    top: 0,
-                    width: "2px",
-                    height: "100%",
-                    background: "#0a0a0a",
-                    transform: "scaleY(0)",
-                    transformOrigin: "top",
-                    transition: "transform 0.3s ease",
-                  }}
-                />
-
-                <span style={{ fontSize: "12px", fontFamily: "monospace", color: "#ccc" }}>0{i + 1}</span>
-                <div>
-                  <p style={{
-                    fontSize: "clamp(18px, 2vw, 26px)",
-                    fontWeight: 700,
-                    letterSpacing: "-0.02em",
-                    lineHeight: 1.4,
-                    color: "#0a0a0a",
-                    whiteSpace: "pre-line",
-                    marginBottom: "16px",
-                  }}>
-                    {item}
+        <リビール スタガー className="mt-16 grid grid-cols-1 gap-4 sm:grid-cols-2 md:mt-24">
+          {悩みリスト.map((item, i) => (
+            <div
+              key={i}
+              className="group overflow-hidden rounded-md border border-line bg-white shadow-sm transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-1 hover:border-line-hover hover:shadow-md"
+            >
+              {/* ウィンドウのタイトルバー */}
+              <div className="flex items-center gap-2 border-b border-line bg-base-subtle px-4 py-2.5">
+                <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-line-hover" />
+                <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-line" />
+                <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-line" />
+                <span className="flex-1 text-center text-[11px] font-medium tracking-wide text-muted">
+                  {item.タイトル}
+                </span>
+              </div>
+              {/* ウィンドウの中身 */}
+              <div className="flex min-h-44 flex-col justify-between p-6 md:p-8">
+                <p className="font-mono text-[11px] tracking-wider text-disabled">{item.コード}</p>
+                <div className="mt-6">
+                  <p className="palt whitespace-pre-line text-h3 font-bold text-ink">
+                    {item.本文}
                   </p>
-                  <span style={{
-                    fontSize: "11px",
-                    color: "#bbb",
-                    letterSpacing: "0.05em",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "4px",
-                  }}>
-                    よくある悩み →
-                  </span>
+                  <p className="mt-3 text-caption text-muted">{item.詳細}</p>
                 </div>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-    </div>
+            </div>
+          ))}
+        </リビール>
+      </div>
+    </section>
   );
 }

@@ -1,81 +1,127 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import リビール from "@/components/ui/リビール";
+import セクション見出し from "@/components/ui/セクション見出し";
 
-gsap.registerPlugin(ScrollTrigger);
+const プラン = [
+  {
+    ラベル: "TRIAL",
+    名前: "お試しプラン",
+    価格: "1",
+    単位: "万円〜",
+    期間: "（初月のみ）",
+    説明: "まず1ヶ月、実際のサイトで品質を体験してください。成果を感じてから続けるかを決めてください。",
+    強調: false,
+  },
+  {
+    ラベル: "STANDARD",
+    名前: "継続プラン",
+    価格: "5,000",
+    単位: "円〜",
+    期間: "/月 ＋ 成果報酬",
+    説明: "月額管理費＋成果報酬のプランです。予約・問い合わせの増加に応じた成果報酬をいただきます。",
+    強調: true,
+  },
+  {
+    ラベル: "CUSTOM",
+    名前: "カスタムプラン",
+    価格: "要相談",
+    単位: "",
+    期間: "",
+    説明: "成果報酬なしの固定料金プランや、ECサイト・予約システムなど複雑な要件にも対応します。",
+    強調: false,
+  },
+];
 
 export default function 料金() {
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.from(".pricing-card", {
-        y: 70,
-        opacity: 0,
-        duration: 1,
-        stagger: 0.2,
-        ease: "power3.out",
-        scrollTrigger: { trigger: containerRef.current, start: "top 80%" },
-      });
-    }, containerRef);
-    return () => ctx.revert();
-  }, []);
-
   return (
-    <section ref={containerRef} style={{ padding: "120px clamp(24px, 8vw, 160px)", background: "#ffffff" }}>
-      <div style={{ maxWidth: "1000px", margin: "0 auto" }}>
-        <p style={{ fontSize: "11px", letterSpacing: "0.3em", textTransform: "uppercase", color: "#999", marginBottom: "32px" }}>
-          Pricing
-        </p>
-        <h2 style={{ fontSize: "clamp(40px, 6vw, 80px)", fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.1, marginBottom: "24px" }}>
-          まず、試してみてください。
-        </h2>
-        <p style={{ fontSize: "18px", color: "#888", marginBottom: "72px", lineHeight: 1.6 }}>
-          他社は高額固定費＋成果の責任なし。SHIROは逆です。
-        </p>
+    <section id="pricing" className="bg-white px-6 py-section md:px-[clamp(24px,8vw,160px)]">
+      <div className="mx-auto max-w-5xl">
+        <セクション見出し ラベル="Pricing" 見出し="まず、試してみてください。" />
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "16px" }}>
-          <div className="pricing-card" style={{
-            border: "1px solid #e5e5e5",
-            padding: "56px 48px",
-            borderRadius: "16px",
-          }}>
-            <span style={{ fontSize: "11px", letterSpacing: "0.2em", textTransform: "uppercase", color: "#999", display: "block", marginBottom: "32px" }}>
-              お試しプラン（初月）
-            </span>
-            <div style={{ display: "flex", alignItems: "flex-end", gap: "8px", marginBottom: "24px" }}>
-              <span style={{ fontSize: "clamp(56px, 7vw, 88px)", fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1 }}>2〜3</span>
-              <span style={{ fontSize: "28px", fontWeight: 700, paddingBottom: "8px" }}>万円</span>
-            </div>
-            <p style={{ fontSize: "15px", color: "#888", lineHeight: 1.8 }}>
-              高品質なWebサイトを超低価格で体験してください。まず成果を感じてもらうことが最優先です。
-            </p>
+        <リビール className="mt-8">
+          <div className="flex items-end gap-1">
+            <span className="text-display font-bold leading-none tracking-tight text-ink">1</span>
+            <span className="palt pb-2 text-h3 font-bold text-ink">万円〜</span>
           </div>
+          <p className="mt-4 max-w-xl text-body text-secondary">
+            他社は高額固定費＋成果の責任なし。SHIROは逆です。
+          </p>
+        </リビール>
 
-          <div className="pricing-card" style={{
-            background: "#0a0a0a",
-            color: "#fff",
-            padding: "56px 48px",
-            borderRadius: "16px",
-          }}>
-            <span style={{ fontSize: "11px", letterSpacing: "0.2em", textTransform: "uppercase", color: "#555", display: "block", marginBottom: "32px" }}>
-              継続プラン（2ヶ月目〜）
-            </span>
-            <div style={{ display: "flex", alignItems: "flex-end", gap: "8px", marginBottom: "8px" }}>
-              <span style={{ fontSize: "clamp(56px, 7vw, 88px)", fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1 }}>1</span>
-              <span style={{ fontSize: "28px", fontWeight: 700, paddingBottom: "8px" }}>万円</span>
-              <span style={{ fontSize: "14px", color: "#555", paddingBottom: "12px" }}>/月（管理費）</span>
+        <リビール スタガー className="mt-16 grid grid-cols-1 gap-4 md:mt-24 md:grid-cols-3">
+          {プラン.map((plan, i) => (
+            <div
+              key={i}
+              className={`rounded-lg p-6 md:p-12 ${
+                plan.強調 ? "bg-ink text-white" : "border border-line bg-white"
+              }`}
+            >
+              <span
+                className={`block text-label uppercase tracking-[0.25em] ${
+                  plan.強調 ? "text-white/40" : "text-disabled"
+                }`}
+              >
+                {plan.ラベル}
+              </span>
+              <span
+                className={`mt-2 block text-caption font-semibold ${
+                  plan.強調 ? "text-white/70" : "text-secondary"
+                }`}
+              >
+                {plan.名前}
+              </span>
+
+              {plan.価格 === "要相談" ? (
+                <div className="mt-6">
+                  <span
+                    className={`palt text-h1 font-bold leading-none ${
+                      plan.強調 ? "text-white" : "text-ink"
+                    }`}
+                  >
+                    要相談
+                  </span>
+                </div>
+              ) : (
+                <div className="mt-6">
+                  <div className="flex items-end gap-1.5">
+                    <span
+                      className={`text-h1 font-bold leading-none tracking-tight ${
+                        plan.強調 ? "text-white" : "text-ink"
+                      }`}
+                    >
+                      {plan.価格}
+                    </span>
+                    <span
+                      className={`palt pb-1 text-body font-bold ${
+                        plan.強調 ? "text-white/80" : "text-secondary"
+                      }`}
+                    >
+                      {plan.単位}
+                    </span>
+                  </div>
+                  {plan.期間 && (
+                    <p
+                      className={`mt-1 text-caption ${
+                        plan.強調 ? "text-white/40" : "text-disabled"
+                      }`}
+                    >
+                      {plan.期間}
+                    </p>
+                  )}
+                </div>
+              )}
+
+              <p
+                className={`mt-6 text-caption ${
+                  plan.強調 ? "text-white/60" : "text-secondary"
+                }`}
+              >
+                {plan.説明}
+              </p>
             </div>
-            <p style={{ fontSize: "14px", color: "#555", marginBottom: "24px" }}>
-              ＋ 成果フィー（予約・問い合わせ数に応じて変動、上限3万円）
-            </p>
-            <p style={{ fontSize: "15px", color: "#888", lineHeight: 1.8 }}>
-              成果が出た分だけいただきます。数字はGA4ダッシュボードで常に共有します。
-            </p>
-          </div>
-        </div>
+          ))}
+        </リビール>
       </div>
     </section>
   );
